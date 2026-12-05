@@ -1,30 +1,25 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-
+import 'package:flutter_promptpay/flutter_promptpay.dart';
 import 'package:flutter_promptpay_example/main.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('shows both amount flows and the payload', (tester) async {
+    await tester.pumpWidget(const ExampleApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    final views = tester
+        .widgetList<PromptPayQrView>(find.byType(PromptPayQrView))
+        .toList();
+    expect(views, hasLength(2));
+    expect(views[0].amount, isNull);
+    expect(views[1].amount, PromptPayAmount.satang(15050));
+    expect(find.text('Preset amount: 150.50 THB'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // tool/reference_payloads.py: mobile 0000000000, 150.50 THB.
+    expect(
+      tester.widget<SelectableText>(find.byType(SelectableText)).data,
+      '00020101021229370016A000000677010111011300660000000005802TH'
+      '53037645406150.5063040FB0',
+    );
   });
 }

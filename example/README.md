@@ -1,16 +1,23 @@
-# flutter_promptpay_example
+# flutter_promptpay example
 
-A new Flutter project.
+A one-screen app that shows how to use the package:
 
-## Getting Started
+1. A QR code where the payer enters the amount.
+2. A QR code with a preset amount of 150.50 THB.
+3. The raw payload string, for your own QR renderer.
 
-This project is a starting point for a Flutter application.
+All the code is in [lib/main.dart](lib/main.dart).
 
-A few resources to get you started if this is your first Flutter project:
+The sample ID `000-000-0000` is not a real Thai mobile number, so no transfer
+can go through to it. To try a real scan, replace it with your own PromptPay
+ID, scan the code with a Thai banking app, check the name and amount on the
+review screen, then cancel. Nothing is paid until you confirm in the banking
+app.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Run
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Requires Flutter 3.47 or later, because the app uses `package:material_ui`.
+
+```sh
+flutter run
+```

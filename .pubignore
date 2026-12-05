@@ -1,1 +1,10 @@
+# When this file exists, pub uses it instead of .gitignore for this
+# directory, so it repeats the .gitignore rules that matter for publishing.
+build/
+.dart_tool/
+pubspec.lock
+*.iml
+.idea/
+
+# GitHub Pages build of the example app.
 docs/

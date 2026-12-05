@@ -1,11 +1,21 @@
 name: flutter_promptpay
-description: Promptpay QR Code Generate
-version: 0.0.1
-homepage: https://knottx.github.io/flutter_promptpay
+description: >-
+  Generate Thai PromptPay QR codes for mobile numbers, national or tax IDs and
+  e-wallet IDs, with an optional exact THB amount. Pure Dart payload plus a
+  Flutter widget.
+version: 0.1.0
+repository: https://github.com/knottx/flutter_promptpay
+issue_tracker: https://github.com/knottx/flutter_promptpay/issues
+topics:
+  - promptpay
+  - qr-code
+  - payment
+  - thailand
+  - emvco
 
 environment:
-  sdk: '>=3.3.3 <4.0.0'
-  flutter: '>=1.17.0'
+  sdk: ">=3.3.3 <4.0.0"
+  flutter: ">=3.19.0"
 
 dependencies:
   flutter:
@@ -13,9 +23,7 @@ dependencies:
   qr_flutter: ^4.1.0
 
 dev_dependencies:
-  flutter_lints: ^3.0.2
+  flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
-
-flutter:
-  uses-material-design: true
+  zxing2: ^0.2.4

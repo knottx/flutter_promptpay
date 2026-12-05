@@ -1,19 +1,21 @@
 name: flutter_promptpay_example
-description: Flutter PromptPay Example
+description: Example app for flutter_promptpay.
 publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.3.3 <4.0.0'
+  sdk: ^3.13.0
+  flutter: '>=3.47.0'
 
 dependencies:
   flutter:
     sdk: flutter
   flutter_promptpay:
     path: ../
+  material_ui: ^1.12.0
 
 dev_dependencies:
-  flutter_lints: ^3.0.2
+  flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
 
