@@ -30,3 +30,11 @@ analyzer:
     prefer_const_literals_to_create_immutables: error
     unused_local_variable: error
     invalid_use_of_protected_member: ignore
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
