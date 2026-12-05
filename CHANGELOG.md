@@ -58,6 +58,8 @@ Problems in 0.0.1 output that the new API does not have:
 
 ### Other changes
 
+- Changed the license from BSD-3-Clause to MIT. Version 0.0.1 remains
+  available under BSD-3-Clause.
 - Raised the Flutter constraint to `>=3.19.0` to match the existing Dart
   `>=3.3.3` constraint.
 - Removed the unused `uses-material-design` setting and added repository,
